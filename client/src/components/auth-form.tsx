@@ -35,18 +35,23 @@ export function AuthForm() {
     },
   });
 
-  const registerForm = useForm<RegisterForm>({
-    resolver: zodResolver(insertUserSchema.extend({
-      confirmPassword: insertUserSchema.shape.password,
-    }).refine(data => data.password === data.confirmPassword, {
-      message: "Passwords don't match",
-      path: ["confirmPassword"],
-    })),
+  const registerSchema = insertUserSchema.extend({
+    confirmPassword: insertUserSchema.shape.password,
+  }).refine(data => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
+
+  type RegisterFormWithConfirm = z.infer<typeof registerSchema>;
+
+  const registerForm = useForm<RegisterFormWithConfirm>({
+    resolver: zodResolver(registerSchema),
     defaultValues: {
       email: "",
       password: "",
       fullName: "",
       role: undefined,
+      confirmPassword: "",
     },
   });
 
@@ -54,7 +59,7 @@ export function AuthForm() {
     await login(data.email, data.password);
   };
 
-  const onRegisterSubmit = async (data: RegisterForm & { confirmPassword: string }) => {
+  const onRegisterSubmit = async (data: RegisterFormWithConfirm) => {
     const { confirmPassword, ...userData } = data;
     await registerUser(userData);
   };
@@ -242,7 +247,7 @@ export function AuthForm() {
                     placeholder="Confirm your password"
                     className="pl-10 pr-10 input-focus"
                     data-testid="input-register-confirm-password"
-                    {...registerForm.register("confirmPassword" as any)}
+                    {...registerForm.register("confirmPassword")}
                   />
                   <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <button

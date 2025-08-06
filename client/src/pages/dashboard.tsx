@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "wouter";
 import { 
   Shirt, 
   DollarSign, 
@@ -171,61 +172,99 @@ export default function Dashboard() {
               <div className="space-y-3">
                 {user.role === "admin" && (
                   <>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-create-invoice">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Create New Invoice
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-manage-users">
-                      <Users className="mr-2 h-4 w-4" />
-                      Manage Users
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-view-reports">
-                      <BarChart3 className="mr-2 h-4 w-4" />
-                      View Reports
-                    </Button>
+                    <Link to="/invoices">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-create-invoice">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Create New Invoice
+                      </Button>
+                    </Link>
+                    <Link to="/users">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-manage-users">
+                        <Users className="mr-2 h-4 w-4" />
+                        Manage Users
+                      </Button>
+                    </Link>
+                    <Link to="/reports">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-view-reports">
+                        <BarChart3 className="mr-2 h-4 w-4" />
+                        View Reports
+                      </Button>
+                    </Link>
+                    <Link to="/customers">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-manage-customers">
+                        <Users className="mr-2 h-4 w-4" />
+                        Manage Customers
+                      </Button>
+                    </Link>
+                    <Link to="/jobs">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-manage-jobs">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        Manage Jobs
+                      </Button>
+                    </Link>
                   </>
                 )}
                 
                 {user.role === "finance" && (
                   <>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-create-invoice">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Create New Invoice
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-track-payments">
-                      <DollarSign className="mr-2 h-4 w-4" />
-                      Track Payments
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-financial-reports">
-                      <PieChart className="mr-2 h-4 w-4" />
-                      Financial Reports
-                    </Button>
+                    <Link to="/invoices">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-create-invoice">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Create New Invoice
+                      </Button>
+                    </Link>
+                    <Link to="/invoices">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-track-payments">
+                        <DollarSign className="mr-2 h-4 w-4" />
+                        Track Payments
+                      </Button>
+                    </Link>
+                    <Link to="/reports">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-financial-reports">
+                        <PieChart className="mr-2 h-4 w-4" />
+                        Financial Reports
+                      </Button>
+                    </Link>
+                    <Link to="/jobs">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-view-jobs">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        View Jobs
+                      </Button>
+                    </Link>
                   </>
                 )}
                 
                 {user.role === "support" && (
                   <>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-add-customer">
-                      <Users className="mr-2 h-4 w-4" />
-                      Add Customer
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-view-customers">
-                      <Users className="mr-2 h-4 w-4" />
-                      View Customers
-                    </Button>
+                    <Link to="/customers">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-add-customer">
+                        <Users className="mr-2 h-4 w-4" />
+                        Add Customer
+                      </Button>
+                    </Link>
+                    <Link to="/customers">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-view-customers">
+                        <Users className="mr-2 h-4 w-4" />
+                        View Customers
+                      </Button>
+                    </Link>
                   </>
                 )}
                 
                 {user.role === "tailor" && (
                   <>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-view-jobs">
-                      <Calendar className="mr-2 h-4 w-4" />
-                      View My Jobs
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start" data-testid="action-update-status">
-                      <TrendingUp className="mr-2 h-4 w-4" />
-                      Update Job Status
-                    </Button>
+                    <Link to="/jobs">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-view-jobs">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        View My Jobs
+                      </Button>
+                    </Link>
+                    <Link to="/jobs">
+                      <Button variant="outline" className="w-full justify-start" data-testid="action-update-status">
+                        <TrendingUp className="mr-2 h-4 w-4" />
+                        Update Job Status
+                      </Button>
+                    </Link>
                   </>
                 )}
               </div>

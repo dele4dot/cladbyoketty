@@ -53,7 +53,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const data = await response.json();
 
       if (!data.success) {
-        throw new Error(data.message || "Login failed");
+        toast({
+          title: "Login Failed",
+          description: data.message || "Invalid credentials",
+          variant: "destructive",
+        });
+        return; // Don't throw error, just return
       }
 
       authStorage.setToken(data.token);
@@ -71,7 +76,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
         description: message,
         variant: "destructive",
       });
-      throw error;
     } finally {
       setIsLoading(false);
     }
