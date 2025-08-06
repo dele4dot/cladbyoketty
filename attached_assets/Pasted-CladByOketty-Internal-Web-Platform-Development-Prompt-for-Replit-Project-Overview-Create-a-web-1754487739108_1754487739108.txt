@@ -1,0 +1,409 @@
+CladByOketty Internal Web Platform Development Prompt for Replit
+
+Project Overview
+
+Create a web-based internal platform for CladByOketty, a fashion business, to manage invoices, track financials, monitor pending jobs, and handle user roles. The platform should have a luxurious dark pink (#C71585) and white (#FFFFFF) theme with a modern, responsive design. Use React with Tailwind CSS for the frontend, Node.js with Express for the backend, and SQLite for the database to ensure lightweight deployment on Replit. Incorporate PDF generation, WhatsApp/email sharing, and user authentication with role-based access control.
+
+Functional Requirements
+
+1. Invoice Generation and Sharing
+
+
+
+
+
+Allow users to create invoices with fields: invoice number (auto-generated, e.g., INV-2025-001), customer details (name, email, phone), item details (description, quantity, unit price, total), tax (optional), and total amount.
+
+
+
+Provide options to:
+
+
+
+
+
+Download invoices as PDFs with a luxury dark pink and white theme (use jsPDF or similar library).
+
+
+
+Share invoices via WhatsApp (generate a shareable link or PDF attachment) and email (integrate with a simple email API like Nodemailer or a service like SendGrid).
+
+
+
+Ensure invoices reflect the brand with a logo (placeholder for now), dark pink accents, and white background.
+
+2. Invoice Tracking
+
+
+
+
+
+Track invoice statuses: Paid, Partially Paid, Unpaid, and Overdue (based on due date).
+
+
+
+Display a table of all invoices with filters for status, customer, and date range.
+
+
+
+Allow finance and admin roles to update invoice status (e.g., mark as paid or partially paid).
+
+
+
+Send automated email/WhatsApp reminders for unpaid or overdue invoices (schedule reminders for due dates or 3 days past due).
+
+3. Income Statement Dashboard
+
+
+
+
+
+Create a dashboard showing an income statement with:
+
+
+
+
+
+Total revenue (sum of paid/partially paid invoices).
+
+
+
+Expenses (allow manual entry for costs like materials, labor).
+
+
+
+Net income (revenue minus expenses).
+
+
+
+Visual charts (e.g., bar chart for monthly revenue, pie chart for expense categories) using Chart.js.
+
+
+
+Allow filtering by date range (e.g., monthly, quarterly, yearly).
+
+
+
+Restrict access to finance and admin roles.
+
+4. Pending Jobs Tracking
+
+
+
+
+
+Manage pending jobs (e.g., tailoring tasks) with fields: job ID (auto-generated), customer name, description, due date, assigned tailor, and status (Pending, In Progress, Completed).
+
+
+
+Display a list of pending jobs with filters for status and due date.
+
+
+
+Allow tailor, finance, and admin roles to view pending jobs; only admins can assign jobs to tailors.
+
+5. User Roles and Permissions
+
+
+
+
+
+Implement user authentication (login/signup) with email and password (use JWT for session management).
+
+
+
+Define four roles with specific permissions:
+
+
+
+
+
+Tailor: View pending jobs assigned to them.
+
+
+
+Finance: Access all finance-related features (invoices, income statement, pending jobs).
+
+
+
+Support: Add, list, and update customer details (name, email, phone, address).
+
+
+
+Admin: Full access to all features (invoices, dashboard, jobs, customers, user management).
+
+
+
+Allow admins to create users and assign roles via a user management interface.
+
+6. Additional Productivity Features
+
+
+
+
+
+Customer Management: Allow support and admin roles to manage a customer database (add, edit, delete customers) and link customers to invoices and jobs.
+
+
+
+Basic Analytics: Show top customers by revenue, most frequent items sold, and overdue invoice trends on the dashboard.
+
+
+
+Quote Generation: Allow creation of quotes (similar to invoices but non-binding) that can be converted to invoices upon approval.
+
+
+
+Expense Tracking: Enable finance and admin roles to log and categorize expenses (e.g., materials, labor) for accurate income statements.
+
+
+
+Notifications: Display in-app notifications for new jobs, overdue invoices, or pending quotes (use WebSocket or polling for real-time updates).
+
+7. Design Requirements
+
+
+
+
+
+Use a luxury dark pink (#C71585) and white (#FFFFFF) color scheme with clean, elegant fonts (e.g., Montserrat or Roboto).
+
+
+
+Ensure a responsive design for mobile, tablet, and desktop using Tailwind CSS.
+
+
+
+Style invoices with a professional, branded look (dark pink borders, white background, logo placeholder).
+
+
+
+Use a sidebar navigation for easy access to Invoices, Dashboard, Jobs, Customers, and User Management (admin-only).
+
+Technical Requirements
+
+
+
+
+
+Frontend: Use React with Tailwind CSS (via CDN or npm) for a responsive UI. Include React Router for navigation.
+
+
+
+Backend: Use Node.js with Express for API endpoints (e.g., /api/invoices, /api/jobs, /api/users). Use SQLite for the database (suitable for Replit’s lightweight environment).
+
+
+
+PDF Generation: Use jsPDF for client-side PDF generation with a custom dark pink and white template.
+
+
+
+Email/WhatsApp Integration:
+
+
+
+
+
+Email: Use Nodemailer or SendGrid for sending invoices.
+
+
+
+WhatsApp: Generate shareable links or PDFs for manual sharing (Replit may not support direct WhatsApp API; provide a button to copy a link or download PDF).
+
+
+
+Authentication: Implement JWT-based authentication with role-based middleware in Express.
+
+
+
+Charting: Use Chart.js for dashboard visualizations.
+
+
+
+Deployment: Ensure the app runs on Replit with a public URL for access. Use Replit’s built-in database or SQLite for persistence.
+
+File Structure
+
+CladByOketty/
++-- public/
+¦   +-- index.html
+¦   +-- logo.png (placeholder)
++-- src/
+¦   +-- components/
+¦   ¦   +-- InvoiceForm.js
+¦   ¦   +-- InvoiceList.js
+¦   ¦   +-- IncomeDashboard.js
+¦   ¦   +-- JobList.js
+¦   ¦   +-- CustomerForm.js
+¦   ¦   +-- UserManagement.js
+¦   ¦   +-- Navbar.js
+¦   +-- pages/
+¦   ¦   +-- Home.js
+¦   ¦   +-- Invoices.js
+¦   ¦   +-- Dashboard.js
+¦   ¦   +-- Jobs.js
+¦   ¦   +-- Customers.js
+¦   ¦   +-- Users.js
+¦   +-- App.js
+¦   +-- index.js
+¦   +-- styles.css (Tailwind output)
++-- server/
+¦   +-- index.js (Express server)
+¦   +-- routes/
+¦   ¦   +-- invoices.js
+¦   ¦   +-- jobs.js
+¦   ¦   +-- customers.js
+¦   ¦   +-- users.js
+¦   +-- db.sqlite
++-- package.json
++-- README.md
+
+Implementation Steps
+
+
+
+
+
+Setup Replit:
+
+
+
+
+
+Create a new Replit project (Node.js template).
+
+
+
+Install dependencies: react, react-dom, react-router-dom, express, sqlite3, jsonwebtoken, nodemailer (or SendGrid), jspdf, chart.js.
+
+
+
+Configure Tailwind CSS via CDN or npm.
+
+
+
+Backend:
+
+
+
+
+
+Set up Express server with SQLite database.
+
+
+
+Create API endpoints for invoices, jobs, customers, users, and authentication.
+
+
+
+Implement JWT middleware for role-based access.
+
+
+
+Frontend:
+
+
+
+
+
+Build React components for each feature (InvoiceForm, IncomeDashboard, etc.).
+
+
+
+Style with Tailwind CSS using dark pink (#C71585) and white (#FFFFFF).
+
+
+
+Implement PDF generation with jsPDF and email sharing with Nodemailer/SendGrid.
+
+
+
+Database Schema:
+
+
+
+
+
+Users: id, email, password, role (tailor/finance/support/admin).
+
+
+
+Invoices: id, invoice_number, customer_id, items (JSON), total, status (paid/partially_paid/unpaid/overdue), due_date.
+
+
+
+Jobs: id, customer_id, description, due_date, tailor_id, status (pending/in_progress/completed).
+
+
+
+Customers: id, name, email, phone, address.
+
+
+
+Expenses: id, description, amount, category, date.
+
+
+
+Testing:
+
+
+
+
+
+Test all features (invoice creation, PDF download, role permissions, dashboard charts).
+
+
+
+Ensure responsiveness across devices.
+
+
+
+Deployment:
+
+
+
+
+
+Deploy on Replit with a public URL.
+
+
+
+Test WhatsApp sharing by generating a PDF and copying the link manually.
+
+Deliverables
+
+
+
+
+
+A fully functional web platform hosted on Replit with a public URL.
+
+
+
+A luxury-themed invoice template (PDF) with dark pink and white colors.
+
+
+
+Documentation in README.md with setup and usage instructions.
+
+
+
+Sample data for testing (e.g., 3 users, 5 invoices, 5 jobs, 3 customers).
+
+Notes
+
+
+
+
+
+Use Replit’s environment variables for sensitive data (e.g., SendGrid API key).
+
+
+
+If WhatsApp API integration is not feasible on Replit, provide a workaround (e.g., download PDF and share manually via WhatsApp).
+
+
+
+Ensure the platform is intuitive for non-technical users, with clear buttons and prompts.
+
+Build this platform to streamline CladByOketty’s operations, focusing on usability, branding, and productivity.
