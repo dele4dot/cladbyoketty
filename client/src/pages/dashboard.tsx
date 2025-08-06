@@ -286,45 +286,7 @@ export default function Dashboard() {
           </Card>
         </div>
 
-        {/* Getting Started */}
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle>Getting Started</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="text-center p-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <FileText className="text-primary h-6 w-6" />
-                </div>
-                <h3 className="font-medium mb-2">Create Your First Invoice</h3>
-                <p className="text-sm text-muted-foreground">
-                  Start by creating invoices for your customers
-                </p>
-              </div>
-              
-              <div className="text-center p-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Users className="text-primary h-6 w-6" />
-                </div>
-                <h3 className="font-medium mb-2">Add Customers</h3>
-                <p className="text-sm text-muted-foreground">
-                  Build your customer database for easy management
-                </p>
-              </div>
-              
-              <div className="text-center p-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Calendar className="text-primary h-6 w-6" />
-                </div>
-                <h3 className="font-medium mb-2">Track Jobs</h3>
-                <p className="text-sm text-muted-foreground">
-                  Monitor your tailoring jobs and deadlines
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+
       </main>
     </div>
   );

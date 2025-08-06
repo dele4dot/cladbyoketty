@@ -28,7 +28,11 @@ export default function Jobs() {
             </div>
             
             {(user.role === "admin" || user.role === "finance") && (
-              <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-job">
+              <Button 
+                className="bg-primary hover:bg-primary/90" 
+                data-testid="button-create-job"
+                onClick={() => alert("Job creation form will be implemented in the next phase. This button shows the navigation is working!")}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Job
               </Button>
@@ -61,7 +65,11 @@ export default function Jobs() {
                 }
               </p>
               {(user.role === "admin" || user.role === "finance") && (
-                <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-first-job">
+                <Button 
+                  className="bg-primary hover:bg-primary/90" 
+                  data-testid="button-create-first-job"
+                  onClick={() => alert("Job creation form will be implemented in the next phase. This button shows the navigation is working!")}
+                >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Your First Job
                 </Button>

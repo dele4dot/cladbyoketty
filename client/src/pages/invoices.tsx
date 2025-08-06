@@ -25,7 +25,11 @@ export default function Invoices() {
               <h1 className="text-xl font-bold text-foreground">Invoices</h1>
             </div>
             
-            <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-invoice">
+            <Button 
+              className="bg-primary hover:bg-primary/90" 
+              data-testid="button-create-invoice"
+              onClick={() => alert("Invoice creation form will be implemented in the next phase. This button shows the navigation is working!")}
+            >
               <Plus className="h-4 w-4 mr-2" />
               Create Invoice
             </Button>
@@ -51,7 +55,11 @@ export default function Invoices() {
               <p className="text-muted-foreground mb-6">
                 Get started by creating your first invoice for customers
               </p>
-              <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-first-invoice">
+              <Button 
+                className="bg-primary hover:bg-primary/90" 
+                data-testid="button-create-first-invoice"
+                onClick={() => alert("Invoice creation form will be implemented in the next phase. This button shows the navigation is working!")}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Your First Invoice
               </Button>

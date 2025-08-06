@@ -25,7 +25,11 @@ export default function UsersManagement() {
               <h1 className="text-xl font-bold text-foreground">User Management</h1>
             </div>
             
-            <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-user">
+            <Button 
+              className="bg-primary hover:bg-primary/90" 
+              data-testid="button-create-user"
+              onClick={() => alert("User creation form will be implemented in the next phase. This button shows the navigation is working!")}
+            >
               <Plus className="h-4 w-4 mr-2" />
               Create User
             </Button>
@@ -51,7 +55,11 @@ export default function UsersManagement() {
               <p className="text-muted-foreground mb-6">
                 Manage user accounts, roles, and permissions for your team
               </p>
-              <Button className="bg-primary hover:bg-primary/90" data-testid="button-create-first-user">
+              <Button 
+                className="bg-primary hover:bg-primary/90" 
+                data-testid="button-create-first-user"
+                onClick={() => alert("User creation form will be implemented in the next phase. This button shows the navigation is working!")}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Create New User Account
               </Button>

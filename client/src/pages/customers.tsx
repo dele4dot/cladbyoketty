@@ -25,7 +25,11 @@ export default function Customers() {
               <h1 className="text-xl font-bold text-foreground">Customers</h1>
             </div>
             
-            <Button className="bg-primary hover:bg-primary/90" data-testid="button-add-customer">
+            <Button 
+              className="bg-primary hover:bg-primary/90" 
+              data-testid="button-add-customer"
+              onClick={() => alert("Customer creation form will be implemented in the next phase. This button shows the navigation is working!")}
+            >
               <Plus className="h-4 w-4 mr-2" />
               Add Customer
             </Button>
@@ -51,7 +55,11 @@ export default function Customers() {
               <p className="text-muted-foreground mb-6">
                 Start building your customer database to manage relationships better
               </p>
-              <Button className="bg-primary hover:bg-primary/90" data-testid="button-add-first-customer">
+              <Button 
+                className="bg-primary hover:bg-primary/90" 
+                data-testid="button-add-first-customer"
+                onClick={() => alert("Customer creation form will be implemented in the next phase. This button shows the navigation is working!")}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Add Your First Customer
               </Button>
